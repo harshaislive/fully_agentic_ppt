@@ -1,0 +1,86 @@
+[
+  {
+    "url": "https://10percent.beforest.co/hero-5.webp",
+    "type": "image",
+    "title": "Hero forest opening",
+    "notes": "Warm hero image used for the art of return opening.",
+    "tags": ["hero", "solution", "invite"]
+  },
+  {
+    "url": "https://isdbyvwocudnlwzghphw.supabase.co/storage/v1/object/public/10cent_hero_images/colective_images/pomaale_2.jpg",
+    "type": "image",
+    "title": "Urban disconnect visual",
+    "notes": "Image used near the disconnect manifesto section on the site.",
+    "tags": ["disconnect", "urban", "tribe"]
+  },
+  {
+    "url": "https://10percent.beforest.co/PBR_7935.webp",
+    "type": "image",
+    "title": "Sunith portrait",
+    "notes": "Founder portrait from the story section.",
+    "tags": ["founder", "sunith"]
+  },
+  {
+    "url": "https://10percent.beforest.co/PBR_4601.webp",
+    "type": "image",
+    "title": "Sunith in wilderness",
+    "notes": "Second founder image with more environmental context.",
+    "tags": ["founder", "clarity", "nature"]
+  },
+  {
+    "url": "https://isdbyvwocudnlwzghphw.supabase.co/storage/v1/object/public/10cent_hero_images/colective_images/1762346094681-1ljldd.webp",
+    "type": "image",
+    "title": "Poomaale 1.0 Coorg",
+    "notes": "Ancient forest canopy and coffee-cardamom landscape.",
+    "tags": ["sanctuaries", "coorg", "forest"]
+  },
+  {
+    "url": "https://isdbyvwocudnlwzghphw.supabase.co/storage/v1/object/public/10cent_hero_images/colective_images/pomaale_2.jpg",
+    "type": "image",
+    "title": "Poomaale 2.0 Coorg",
+    "notes": "Adjacent wilderness and misty trails.",
+    "tags": ["sanctuaries", "coorg", "mist"]
+  },
+  {
+    "url": "https://isdbyvwocudnlwzghphw.supabase.co/storage/v1/object/public/10cent_hero_images/desktop/2.png",
+    "type": "image",
+    "title": "Hammiyala Coorg",
+    "notes": "Coffee agroforestry and grassland feel.",
+    "tags": ["sanctuaries", "coorg", "grassland"]
+  },
+  {
+    "url": "https://isdbyvwocudnlwzghphw.supabase.co/storage/v1/object/public/10cent_hero_images/desktop/4.jpg",
+    "type": "image",
+    "title": "Hyderabad sanctuary",
+    "notes": "Deccan plateau landscape close to home.",
+    "tags": ["sanctuaries", "hyderabad", "plateau"]
+  },
+  {
+    "url": "https://isdbyvwocudnlwzghphw.supabase.co/storage/v1/object/public/10cent_hero_images/colective_images/bhopal.png",
+    "type": "image",
+    "title": "Bhopal sanctuary",
+    "notes": "Central highlands context.",
+    "tags": ["sanctuaries", "bhopal", "highlands"]
+  },
+  {
+    "url": "https://isdbyvwocudnlwzghphw.supabase.co/storage/v1/object/public/10cent_hero_images/colective_images/mumbai.jpg",
+    "type": "image",
+    "title": "Mumbai sanctuary",
+    "notes": "Silence close to urban chaos.",
+    "tags": ["sanctuaries", "mumbai", "coast"]
+  },
+  {
+    "url": "https://10percent.beforest.co/privacy.jpg",
+    "type": "image",
+    "title": "Expansive privacy",
+    "notes": "Large landscape and secluded stay visual.",
+    "tags": ["experience", "privacy"]
+  },
+  {
+    "url": "https://10cnt.beforest.co/PBR_0209.jpg",
+    "type": "image",
+    "title": "Invitation close",
+    "notes": "Open graph hero image suitable for the closing slide.",
+    "tags": ["invite", "closing", "hero"]
+  }
+]
