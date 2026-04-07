@@ -27,6 +27,7 @@ class AgentSession:
     current_index: int = -1
     awaiting_reply: bool = False
     completed: bool = False
+    visited_main_indices: set[int] = field(default_factory=set)
 
 
 class PresentationAgent:
@@ -55,6 +56,7 @@ class PresentationAgent:
         session.current_index = 0
         session.awaiting_reply = False
         session.completed = len(presentation.sections) <= 1
+        session.visited_main_indices = {0}
         self.prefetch_likely_next(
             presentation=presentation,
             session_id=session_id,
@@ -88,10 +90,20 @@ class PresentationAgent:
             session.awaiting_reply = True
             return slide
 
-        next_index = min(session.current_index + 1, len(presentation.sections) - 1)
-        if next_index == session.current_index and session.current_index >= len(presentation.sections) - 1:
+        remaining_indices = [
+            index for index in range(len(presentation.sections))
+            if index not in session.visited_main_indices
+        ]
+        if not remaining_indices:
             session.completed = True
             return None
+        chosen_index = await self._choose_next_main_index(
+            session=session,
+            presentation=presentation,
+            viewer_name=viewer_name,
+            remaining_indices=remaining_indices,
+        )
+        next_index = chosen_index if chosen_index in remaining_indices else remaining_indices[0]
         slide = await self._generate_main_slide(
             session=session,
             presentation=presentation,
@@ -101,6 +113,7 @@ class PresentationAgent:
         session.slides.append(slide)
         session.current_index = next_index
         session.awaiting_reply = False
+        session.visited_main_indices.add(next_index)
         if self._should_insert_question(presentation, next_index):
             session.pending_question_for_index = next_index
         elif next_index >= len(presentation.sections) - 1:
@@ -111,6 +124,60 @@ class PresentationAgent:
             current_section_title=slide.section_title,
         )
         return slide
+
+    async def _choose_next_main_index(
+        self,
+        *,
+        session: AgentSession,
+        presentation: Presentation,
+        viewer_name: str,
+        remaining_indices: list[int],
+    ) -> int:
+        if not _llm_available():
+            return remaining_indices[0]
+        last_slide = session.slides[-1] if session.slides else None
+        remaining = [
+            {
+                "index": index,
+                "title": presentation.sections[index].title,
+                "body": shorten(_normalize_text(presentation.sections[index].body), width=240, placeholder="..."),
+            }
+            for index in remaining_indices
+        ]
+        try:
+            result = await session.agent.ainvoke(
+                {
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": (
+                                f"Choose the next main section for {viewer_name}. "
+                                f"Current slide: {last_slide.heading if last_slide else presentation.title}. "
+                                f"Remaining main sections: {remaining}. "
+                                "Reply with only the integer index of the single best next section."
+                            ),
+                        }
+                    ]
+                },
+                config=session.config,
+            )
+        except Exception:
+            return remaining_indices[0]
+
+        messages = result.get("messages", [])
+        if not messages:
+            return remaining_indices[0]
+        content = getattr(messages[-1], "content", "")
+        if isinstance(content, list):
+            content = "".join(
+                part.get("text", "") if isinstance(part, dict) else str(part)
+                for part in content
+            )
+        try:
+            selected = int(str(content).strip())
+        except (TypeError, ValueError):
+            return remaining_indices[0]
+        return selected if selected in remaining_indices else remaining_indices[0]
 
     async def respond(
         self,
